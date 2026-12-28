@@ -171,6 +171,9 @@ func (templEngine *templateEngine) visit(path string, f os.FileInfo, err error) 
 
 func (s *scaffold) genFormStaticFle(d data) error {
 	walkerFuc := func(path string, f os.FileInfo, err error) error {
+		if err != nil {
+			return err
+		}
 		if f.Mode().IsRegular() == true {
 			src, err := os.Open(path)
 			if err != nil {

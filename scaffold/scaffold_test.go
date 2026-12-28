@@ -24,3 +24,20 @@ func TestScaffold(t *testing.T) {
 
 	defer os.RemoveAll(tempDir) // clean up
 }
+
+func TestMissingStaticDirectory(t *testing.T) {
+	dir, err := ioutil.TempDir("", "scaffold")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer os.RemoveAll(dir)
+
+	original := Gopath
+	Gopath = dir
+	defer func() { Gopath = original }()
+
+	err = New(false).genFormStaticFle(data{AbsGenProjectPath: dir})
+	if !os.IsNotExist(err) {
+		t.Fatalf("expected missing static directory error, got %v", err)
+	}
+}
